@@ -1,0 +1,33 @@
+id,code,parent_id,parent_name,name,share_class,currency,category,benchmark,tags,annual_fee,asset_size_cny_100m,ytd_return,one_year_return,previous_day_return,nav_date,tracking_error,premium_rate,snapshot_date,is_snapshot
+nasdaq-huatai-a,019524,nasdaq-huatai,华泰柏瑞纳斯达克100ETF联接,华泰柏瑞纳斯达克100ETF发起式联接(QDII)A,A,CNY,nasdaq_passive,纳斯达克100,被动;联接;A类,0.77,7.42,11.28,23.14,-0.52,2026-07-03,1.65,,2026-07-04,true
+nasdaq-huatai-c,019525,nasdaq-huatai,华泰柏瑞纳斯达克100ETF联接,华泰柏瑞纳斯达克100ETF发起式联接(QDII)C,C,CNY,nasdaq_passive,纳斯达克100,被动;联接;C类,0.97,2.31,11.18,22.91,-0.52,2026-07-03,1.68,,2026-07-04,true
+nasdaq-cmb-a,019547,nasdaq-cmb,招商纳斯达克100ETF联接,招商纳斯达克100ETF发起式联接(QDII)A,A,CNY,nasdaq_passive,纳斯达克100,被动;联接;A类,0.77,15.79,11.03,22.87,-0.49,2026-07-03,1.72,,2026-07-04,true
+nasdaq-cmb-c,019548,nasdaq-cmb,招商纳斯达克100ETF联接,招商纳斯达克100ETF发起式联接(QDII)C,C,CNY,nasdaq_passive,纳斯达克100,被动;联接;C类,0.97,4.08,10.94,22.63,-0.49,2026-07-03,1.75,,2026-07-04,true
+nasdaq-efund-a,161130,nasdaq-efund,易方达纳斯达克100指数,易方达纳斯达克100ETF联接(QDII-LOF)A,A/LOF,CNY,nasdaq_passive,纳斯达克100,被动;LOF;A类,0.72,26.14,11.44,23.42,-0.47,2026-07-03,1.55,,2026-07-04,true
+nasdaq-efund-c,012870,nasdaq-efund,易方达纳斯达克100指数,易方达纳斯达克100ETF联接(QDII-LOF)C,C/LOF,CNY,nasdaq_passive,纳斯达克100,被动;LOF;C类,0.92,8.27,11.33,23.16,-0.47,2026-07-03,1.59,,2026-07-04,true
+nasdaq-efund-usd,003722,nasdaq-efund,易方达纳斯达克100指数,易方达纳斯达克100指数(QDII-LOF)美元现汇A,美元现汇A/LOF,USD,nasdaq_passive,纳斯达克100,被动;LOF;美元份额,0.72,3.18,9.86,18.74,-0.63,2026-07-03,1.58,,2026-07-04,true
+nasdaq-gf-a,270042,nasdaq-gf,广发纳斯达克100ETF联接,广发纳斯达克100ETF联接(QDII)A,A,CNY,nasdaq_passive,纳斯达克100,被动;联接;A类,1.13,108.44,11.62,23.79,-0.55,2026-07-03,1.10,,2026-07-04,true
+nasdaq-gf-c,006479,nasdaq-gf,广发纳斯达克100ETF联接,广发纳斯达克100ETF联接(QDII)C,C,CNY,nasdaq_passive,纳斯达克100,被动;联接;C类,1.33,42.66,11.48,23.51,-0.55,2026-07-03,1.14,,2026-07-04,true
+sp500-jpm-a,017641,sp500-jpm,摩根标普500指数,摩根标普500指数(QDII)A,A,CNY,sp500_passive,标普500,被动;A类,0.77,31.56,8.41,17.63,-0.42,2026-07-03,2.57,,2026-07-04,true
+sp500-jpm-c,019305,sp500-jpm,摩根标普500指数,摩根标普500指数(QDII)C,C,CNY,sp500_passive,标普500,被动;C类,0.97,9.24,8.30,17.39,-0.42,2026-07-03,2.60,,2026-07-04,true
+sp500-bosera-a,050025,sp500-bosera,博时标普500ETF联接,博时标普500ETF联接(QDII)A,A,CNY,sp500_passive,标普500,被动;联接;A类,0.92,67.56,8.55,17.92,-0.44,2026-07-03,1.31,,2026-07-04,true
+sp500-bosera-c,006075,sp500-bosera,博时标普500ETF联接,博时标普500ETF联接(QDII)C,C,CNY,sp500_passive,标普500,被动;联接;C类,1.12,18.36,8.43,17.67,-0.44,2026-07-03,1.35,,2026-07-04,true
+sp500-efund-a,161125,sp500-efund,易方达标普500指数,易方达标普500指数(QDII-LOF)A,A/LOF,CNY,sp500_passive,标普500,被动;LOF;A类,1.12,14.75,8.18,17.54,-0.45,2026-07-03,2.39,,2026-07-04,true
+sp500-efund-c,012860,sp500-efund,易方达标普500指数,易方达标普500指数(QDII-LOF)C,C/LOF,CNY,sp500_passive,标普500,被动;LOF;C类,1.32,5.02,8.06,17.28,-0.45,2026-07-03,2.43,,2026-07-04,true
+sp500-efund-usd,003718,sp500-efund,易方达标普500指数,易方达标普500指数(QDII-LOF)美元现汇A,美元现汇A/LOF,USD,sp500_passive,标普500,被动;LOF;美元份额,1.12,1.61,6.67,13.38,-0.61,2026-07-03,2.41,,2026-07-04,true
+sp500-tianhong-a,007721,sp500-tianhong,天弘标普500,天弘标普500发起式(QDII-FOF)A,A,CNY,sp500_passive,标普500,被动;FOF;A类,0.90,26.47,8.74,16.98,-0.40,2026-07-03,, ,2026-07-04,true
+sp500-tianhong-c,007722,sp500-tianhong,天弘标普500,天弘标普500发起式(QDII-FOF)C,C,CNY,sp500_passive,标普500,被动;FOF;C类,1.10,8.65,8.62,16.73,-0.40,2026-07-03,, ,2026-07-04,true
+active-fuguo-a,100055,active-fuguo,富国全球科技互联网股票,富国全球科技互联网股票(QDII)A,A,CNY,us_active,MSCI全球信息科技,主动;科技;成长;A类,1.55,10.24,16.42,35.26,-0.18,2026-07-03,,,2026-07-04,true
+active-fuguo-c,014002,active-fuguo,富国全球科技互联网股票,富国全球科技互联网股票(QDII)C,C,CNY,us_active,MSCI全球信息科技,主动;科技;成长;C类,1.75,3.17,16.28,34.91,-0.18,2026-07-03,,,2026-07-04,true
+active-huaxia-tech,005698,active-huaxia-tech,华夏全球科技先锋,华夏全球科技先锋混合(QDII),A,CNY,us_active,MSCI世界信息技术,主动;科技;成长,1.55,26.32,22.74,45.68,0.20,2026-07-03,,,2026-07-04,true
+active-huaxia-health,008253,active-huaxia-health,华夏大健康海外,华夏大健康海外混合(QDII),A,CNY,us_active,MSCI世界医疗保健,主动;医疗;防御,1.55,1.74,4.83,11.64,-0.31,2026-07-03,,,2026-07-04,true
+active-jiashi-growth,000043,active-jiashi-growth,嘉实美国成长股票,嘉实美国成长股票(QDII),A,CNY,us_active,罗素大盘1000成长,主动;成长;大盘,1.55,50.13,10.28,22.05,-0.46,2026-07-03,,,2026-07-04,true
+active-efund-global,012920,active-efund-global,易方达全球成长精选,易方达全球成长精选混合(QDII)A,A,CNY,us_active,MSCI全球,主动;成长;精选,1.55,28.25,24.76,52.18,-0.08,2026-07-03,,,2026-07-04,true
+etf-513100,513100,etf-513100,国泰纳斯达克100ETF,国泰纳斯达克100ETF,ETF,CNY,on_exchange_etf,纳斯达克100,场内ETF;纳指,0.80,220.00,11.35,23.86,-0.55,2026-07-04,1.07,4.94,2026-07-04,true
+etf-513110,513110,etf-513110,华泰柏瑞纳斯达克100ETF,华泰柏瑞纳斯达克100ETF,ETF,CNY,on_exchange_etf,纳斯达克100,场内ETF;纳指,1.00,85.00,11.28,23.58,-0.55,2026-07-04,1.04,3.32,2026-07-04,true
+etf-159941,159941,etf-159941,广发纳斯达克100ETF,广发纳斯达克100ETF,ETF,CNY,on_exchange_etf,纳斯达克100,场内ETF;纳指,1.00,200.00,11.47,24.02,-0.54,2026-07-04,1.03,4.35,2026-07-04,true
+etf-513300,513300,etf-513300,华夏纳斯达克100ETF,华夏纳斯达克100ETF(QDII),ETF,CNY,on_exchange_etf,纳斯达克100,场内ETF;纳指,0.80,45.00,11.18,23.37,-0.55,2026-07-04,2.53,3.73,2026-07-04,true
+etf-513500,513500,etf-513500,博时标普500ETF,博时标普500ETF,ETF,CNY,on_exchange_etf,标普500,场内ETF;标普,0.80,95.00,8.72,17.85,-0.43,2026-07-04,1.07,4.54,2026-07-04,true
+etf-159612,159612,etf-159612,国泰标普500ETF,国泰标普500ETF(QDII),ETF,CNY,on_exchange_etf,标普500,场内ETF;标普,0.75,55.00,8.66,17.71,-0.43,2026-07-04,1.01,4.63,2026-07-04,true
+etf-513650,513650,etf-513650,南方标普500ETF,南方标普500ETF(QDII),ETF,CNY,on_exchange_etf,标普500,场内ETF;标普,0.75,45.00,8.70,17.78,-0.42,2026-07-04,1.05,3.06,2026-07-04,true
+
