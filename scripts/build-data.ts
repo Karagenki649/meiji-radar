@@ -1,8 +1,15 @@
-import { mkdir, readFile, rename, rm, writeFile } from "node:fs/promises";
+import { mkdir, readFile, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { optionalNumber, parseCsv, requiredText } from "../src/lib/csv";
 import { resolvePurchaseEvidence } from "../src/lib/purchase";
+import {
+  localDateIso,
+  replaceLastGoodSnapshot,
+  validateConsistentSnapshotDates,
+  validateIsoDate,
+  validateNotFutureDate
+} from "./data-build-core";
 import {
   evidenceTypes,
   fundCategories,
@@ -36,7 +43,11 @@ function nullableText(value: string | undefined): string | null {
   return value?.trim() || null;
 }
 
-function parseNotice(row: Record<string, string>, index: number): ChannelNoticeEvent {
+function parseNotice(
+  row: Record<string, string>,
+  index: number,
+  runDate: string
+): ChannelNoticeEvent {
   const rowLabel = `channel-notices.csv row ${index + 2}`;
   const evidenceType = enumValue(
     requiredText(row, "evidence_type", rowLabel),
@@ -47,11 +58,29 @@ function parseNotice(row: Record<string, string>, index: number): ChannelNoticeE
     throw new Error(`${rowLabel} must use ant_channel_notice or general_notice`);
   }
 
+  const publishedAt = validateNotFutureDate(
+    requiredText(row, "published_at", rowLabel),
+    `${rowLabel} published_at`,
+    runDate
+  );
+  const effectiveFromValue = nullableText(row.effective_from);
+  const effectiveFrom = effectiveFromValue
+    ? validateNotFutureDate(effectiveFromValue, `${rowLabel} effective_from`, runDate)
+    : null;
+  const effectiveToValue = nullableText(row.effective_to);
+  // effective_to is a planned end date, so it may legitimately be after runDate.
+  const effectiveTo = effectiveToValue
+    ? validateIsoDate(effectiveToValue, `${rowLabel} effective_to`)
+    : null;
+  if (effectiveFrom && effectiveTo && effectiveTo < effectiveFrom) {
+    throw new Error(`${rowLabel} effective_to cannot be before effective_from`);
+  }
+
   return {
     fundCode: requiredText(row, "fund_code", rowLabel),
-    publishedAt: requiredText(row, "published_at", rowLabel),
-    effectiveFrom: nullableText(row.effective_from),
-    effectiveTo: nullableText(row.effective_to),
+    publishedAt,
+    effectiveFrom,
+    effectiveTo,
     status: enumValue(
       requiredText(row, "status", rowLabel),
       purchaseStatuses,
@@ -65,7 +94,11 @@ function parseNotice(row: Record<string, string>, index: number): ChannelNoticeE
   };
 }
 
-function parseManualCheck(row: Record<string, string>, index: number): AlipayManualCheck {
+function parseManualCheck(
+  row: Record<string, string>,
+  index: number,
+  runDate: string
+): AlipayManualCheck {
   const rowLabel = `alipay-checks.csv row ${index + 2}`;
   const evidenceType = requiredText(row, "evidence_type", rowLabel);
   if (evidenceType !== "manual_alipay_check") {
@@ -74,7 +107,11 @@ function parseManualCheck(row: Record<string, string>, index: number): AlipayMan
 
   return {
     fundCode: requiredText(row, "fund_code", rowLabel),
-    checkedAt: requiredText(row, "checked_at", rowLabel),
+    checkedAt: validateNotFutureDate(
+      requiredText(row, "checked_at", rowLabel),
+      `${rowLabel} checked_at`,
+      runDate
+    ),
     status: enumValue(
       requiredText(row, "status", rowLabel),
       purchaseStatuses,
@@ -99,7 +136,8 @@ function parseFund(
   row: Record<string, string>,
   index: number,
   notices: ChannelNoticeEvent[],
-  checks: AlipayManualCheck[]
+  checks: AlipayManualCheck[],
+  runDate: string
 ): FundRecord {
   const rowLabel = `fund-metadata.csv row ${index + 2}`;
   const category = enumValue(
@@ -117,7 +155,11 @@ function parseFund(
   }
 
   const code = requiredText(row, "code", rowLabel);
-  const snapshotDate = requiredText(row, "snapshot_date", rowLabel);
+  const snapshotDate = validateNotFutureDate(
+    requiredText(row, "snapshot_date", rowLabel),
+    `${rowLabel} snapshot_date`,
+    runDate
+  );
   const evidence =
     category === "on_exchange_etf"
       ? null
@@ -144,7 +186,11 @@ function parseFund(
     ytdReturn: optionalNumber(row.ytd_return),
     oneYearReturn: optionalNumber(row.one_year_return),
     previousDayReturn: optionalNumber(row.previous_day_return),
-    navDate: requiredText(row, "nav_date", rowLabel),
+    navDate: validateNotFutureDate(
+      requiredText(row, "nav_date", rowLabel),
+      `${rowLabel} nav_date`,
+      runDate
+    ),
     trackingError: optionalNumber(row.tracking_error),
     premiumRate: optionalNumber(row.premium_rate),
     dataSourceLabel: isEtf
@@ -170,6 +216,7 @@ function parseFund(
 
 function validateDataset(records: FundRecord[]): void {
   if (records.length === 0) throw new Error("Refusing to replace the last good snapshot with no records");
+  validateConsistentSnapshotDates(records.map((record) => record.snapshotDate));
   const ids = new Set<string>();
   const codes = new Set<string>();
   records.forEach((record) => {
@@ -198,26 +245,6 @@ function validateDataset(records: FundRecord[]): void {
   });
 }
 
-async function replaceLastGoodSnapshot(): Promise<void> {
-  await rm(backupPath, { force: true });
-  let backedUp = false;
-  try {
-    await rename(outputPath, backupPath);
-    backedUp = true;
-  } catch (error) {
-    if (!(error instanceof Error && "code" in error && error.code === "ENOENT")) throw error;
-  }
-
-  try {
-    await rename(temporaryPath, outputPath);
-    if (backedUp) await rm(backupPath, { force: true });
-  } catch (error) {
-    // If publishing the validated candidate fails, restore the prior snapshot.
-    if (backedUp) await rename(backupPath, outputPath);
-    throw error;
-  }
-}
-
 async function main(): Promise<void> {
   const [metadataCsv, noticesCsv, checksCsv] = await Promise.all([
     readFile(path.join(dataDirectory, "fund-metadata.csv"), "utf8"),
@@ -225,19 +252,24 @@ async function main(): Promise<void> {
     readFile(path.join(dataDirectory, "alipay-checks.csv"), "utf8")
   ]);
 
-  const notices = parseCsv(noticesCsv).map(parseNotice);
-  const checks = parseCsv(checksCsv).map(parseManualCheck);
+  const runDate = localDateIso();
+  const notices = parseCsv(noticesCsv).map((row, index) =>
+    parseNotice(row, index, runDate)
+  );
+  const checks = parseCsv(checksCsv).map((row, index) =>
+    parseManualCheck(row, index, runDate)
+  );
   notices.forEach((notice) => validateLimit(notice.status, notice.dailyLimitCny, notice.fundCode));
   checks.forEach((check) => validateLimit(check.status, check.dailyLimitCny, check.fundCode));
 
   const records = parseCsv(metadataCsv).map((row, index) =>
-    parseFund(row, index, notices, checks)
+    parseFund(row, index, notices, checks, runDate)
   );
   validateDataset(records);
 
   await mkdir(outputDirectory, { recursive: true });
   await writeFile(temporaryPath, `${JSON.stringify(records, null, 2)}\n`, "utf8");
-  await replaceLastGoodSnapshot();
+  await replaceLastGoodSnapshot({ outputPath, temporaryPath, backupPath });
   process.stdout.write(
     `Built ${records.length} static snapshot records at ${path.relative(projectRoot, outputPath)}\n`
   );
